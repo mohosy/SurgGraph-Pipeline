@@ -1,0 +1,16 @@
+pandas
+numpy
+faker
+networkx
+scikit-learn
+flask
+streamlit
+streamlit-drawable-canvas
+matplotlib
+kafka-python
+boto3
+pyarrow
+duckdb
+dbt-duckdb
+pytest
+pytest-cov

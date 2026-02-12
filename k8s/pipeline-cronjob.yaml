@@ -1,0 +1,25 @@
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: surggraph-pipeline
+  namespace: surggraph
+spec:
+  schedule: "*/30 * * * *"
+  jobTemplate:
+    spec:
+      template:
+        spec:
+          restartPolicy: OnFailure
+          containers:
+            - name: pipeline
+              image: surggraph-pipeline:latest
+              imagePullPolicy: IfNotPresent
+              envFrom:
+                - configMapRef:
+                    name: surggraph-config
+              volumeMounts:
+                - name: artifacts
+                  mountPath: /app/artifacts
+          volumes:
+            - name: artifacts
+              emptyDir: {}

@@ -1,0 +1,27 @@
+version: 2
+
+models:
+  - name: stg_events
+    description: "Typed staging model for processed surgical telemetry events"
+    columns:
+      - name: event_id
+        tests:
+          - not_null
+      - name: procedure_id
+        tests:
+          - not_null
+
+  - name: mart_procedure_summary
+    description: "Procedure-level telemetry features for downstream ML"
+    columns:
+      - name: procedure_id
+        tests:
+          - unique
+          - not_null
+
+  - name: mart_path_efficiency
+    description: "Path efficiency based on transition costs vs Dijkstra-optimal route"
+    columns:
+      - name: path_efficiency
+        tests:
+          - not_null

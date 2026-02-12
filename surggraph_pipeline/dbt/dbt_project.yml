@@ -1,0 +1,21 @@
+name: "surggraph_dbt"
+version: "1.0.0"
+config-version: 2
+profile: "surggraph_duckdb"
+
+model-paths: ["models"]
+seed-paths: ["data"]
+analysis-paths: ["analysis"]
+target-path: "target"
+clean-targets: ["target", "dbt_packages"]
+
+models:
+  surggraph_dbt:
+    staging:
+      +materialized: view
+    marts:
+      +materialized: table
+
+seeds:
+  surggraph_dbt:
+    +quote_columns: false

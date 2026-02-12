@@ -1,0 +1,44 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: surggraph-api
+  namespace: surggraph
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: surggraph-api
+  template:
+    metadata:
+      labels:
+        app: surggraph-api
+    spec:
+      containers:
+        - name: api
+          image: surggraph-api:latest
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - configMapRef:
+                name: surggraph-config
+          ports:
+            - containerPort: 5000
+          volumeMounts:
+            - name: artifacts
+              mountPath: /app/artifacts
+      volumes:
+        - name: artifacts
+          emptyDir: {}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: surggraph-api
+  namespace: surggraph
+spec:
+  selector:
+    app: surggraph-api
+  ports:
+    - name: http
+      port: 5000
+      targetPort: 5000
+  type: NodePort

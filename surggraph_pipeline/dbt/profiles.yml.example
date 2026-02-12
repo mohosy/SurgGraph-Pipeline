@@ -1,0 +1,7 @@
+surggraph_duckdb:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      path: ../../artifacts/surggraph.duckdb
+      threads: 4

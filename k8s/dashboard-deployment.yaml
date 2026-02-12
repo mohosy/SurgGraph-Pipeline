@@ -1,0 +1,44 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: surggraph-dashboard
+  namespace: surggraph
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: surggraph-dashboard
+  template:
+    metadata:
+      labels:
+        app: surggraph-dashboard
+    spec:
+      containers:
+        - name: dashboard
+          image: surggraph-dashboard:latest
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - configMapRef:
+                name: surggraph-config
+          ports:
+            - containerPort: 8501
+          volumeMounts:
+            - name: artifacts
+              mountPath: /app/artifacts
+      volumes:
+        - name: artifacts
+          emptyDir: {}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: surggraph-dashboard
+  namespace: surggraph
+spec:
+  selector:
+    app: surggraph-dashboard
+  ports:
+    - name: http
+      port: 8501
+      targetPort: 8501
+  type: NodePort

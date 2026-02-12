@@ -1,0 +1,14 @@
+FROM python:3.11-slim
+
+WORKDIR /app
+COPY requirements.txt ./
+RUN pip install --no-cache-dir -r requirements.txt
+
+COPY surggraph_pipeline ./surggraph_pipeline
+COPY pyproject.toml ./
+
+ENV ARTIFACTS_DIR=/app/artifacts
+RUN mkdir -p /app/artifacts
+
+EXPOSE 5000
+CMD ["python", "-m", "surggraph_pipeline.api.app"]

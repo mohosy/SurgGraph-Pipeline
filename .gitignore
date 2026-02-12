@@ -1,0 +1,14 @@
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.pytest_cache/
+.coverage
+htmlcov/
+.venv/
+.env
+artifacts/*
+!artifacts/.gitkeep
+surggraph_pipeline/dbt/target/
+surggraph_pipeline/dbt/dbt_packages/
+.DS_Store

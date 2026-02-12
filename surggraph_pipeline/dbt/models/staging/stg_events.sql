@@ -1,0 +1,23 @@
+select
+    event_id,
+    procedure_id,
+    surgeon_id,
+    patient_id,
+    cast(event_index as integer) as event_index,
+    cast(event_ts_ms as bigint) as event_ts_ms,
+    step,
+    next_step,
+    arm_id,
+    cast(position_x as double) as position_x,
+    cast(position_y as double) as position_y,
+    cast(position_z as double) as position_z,
+    cast(force_newtons as double) as force_newtons,
+    cast(instrument_velocity as double) as instrument_velocity,
+    cast(heart_rate as integer) as heart_rate,
+    cast(spo2 as integer) as spo2,
+    demographic_sex,
+    age_bucket,
+    cast(ground_truth_anomaly as integer) as ground_truth_anomaly,
+    cast(is_anomaly as integer) as is_anomaly,
+    cast(processing_latency_ms as double) as processing_latency_ms
+from {{ ref('events_processed') }}

@@ -1,0 +1,15 @@
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q --cov=surggraph_pipeline --cov-report=term-missing --cov-fail-under=80"
+
+[tool.coverage.run]
+branch = true
+source = ["surggraph_pipeline"]
+omit = [
+    "surggraph_pipeline/orchestration/*",
+    "surggraph_pipeline/dashboard/*"
+]
+
+[tool.coverage.report]
+show_missing = true
+skip_covered = false
